@@ -8,4 +8,4 @@ on:
 
 jobs:
   ci:
-    uses: jmjlabs/.github/.github/workflows/ci-bun.yml@main
+    uses: jmjlabs/.github/.github/workflows/ci-ts-bun.yaml@main
