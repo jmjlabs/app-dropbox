@@ -1,0 +1,18 @@
+{
+  "name": "@jmjlabs/app-dropbox",
+  "version": "1.0.0",
+  "description": "Content-addressable file synchronization server, block deduplication vault, and incremental delta-sync client built on Bun and SQLite WAL with optimistic concurrency control and point-in-time revision rollback.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build": "bun run scripts/build.ts",
+    "test": "bun test",
+    "typecheck": "bunx tsc --noEmit",
+    "lint": "bunx tsc --noEmit"
+  },
+  "devDependencies": {
+    "bun-types": "^1.2.0",
+    "typescript": "^5.7.0"
+  }
+}

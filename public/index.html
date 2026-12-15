@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-dropbox | @jmjlabs CAS Block Vault &amp; Delta Sync</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="badge">jmjlabs</span>
+      <h1>app-dropbox</h1>
+    </div>
+    <span class="mode-pill" id="runtime-mode">Detecting Runtime...</span>
+  </header>
+
+  <section class="metrics">
+    <div class="metric"><span>ACTIVE FILES</span><strong id="m-files">0</strong></div>
+    <div class="metric"><span>LOGICAL BYTES</span><strong id="m-logical">0 B</strong></div>
+    <div class="metric"><span>UNIQUE CAS BLOCKS</span><strong id="m-blocks">0 (0 B)</strong></div>
+    <div class="metric"><span>DEDUP RATIO</span><strong id="m-ratio">1.00x</strong></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">UPLOAD / CHUNK-SYNC FILE INTO CAS VAULT (64 KiB BLOCKS)</div>
+    <form id="upload-form" class="grid-form" style="grid-template-columns: 1.5fr 1.5fr auto">
+      <input id="vault-path" type="text" placeholder="/docs/architecture.md" required />
+      <input id="file-picker" type="file" required />
+      <button type="submit">Sync Upload</button>
+    </form>
+    <div id="msg" class="notice"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">WORKSPACE INDEX &amp; POINT-IN-TIME REVISIONS</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Logical Path</th>
+          <th>Head Ver</th>
+          <th>Size</th>
+          <th>SHA-256 Prefix</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="files-body"></tbody>
+    </table>
+  </section>
+
+  <section class="card" id="revisions-card" style="display:none">
+    <div class="card-title" id="revisions-title">REVISION HISTORY</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Version</th>
+          <th>Size</th>
+          <th>SHA-256</th>
+          <th>Restore</th>
+        </tr>
+      </thead>
+      <tbody id="revisions-body"></tbody>
+    </table>
+  </section>
+
+  <script type="module" src="./client.js"></script>
+</body>
+</html>

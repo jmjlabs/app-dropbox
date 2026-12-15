@@ -1,0 +1,9 @@
+node_modules/
+dist/
+data/
+*.db
+*.db-shm
+*.db-wal
+coverage/
+*.log
+.DS_Store
